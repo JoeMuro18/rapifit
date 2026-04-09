@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Pedido | RapiFit</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body onload="renderCarrito()">
+    <header>
+        <a href="menu.html" class="logo">🥗 RapiFit</a>
+        <nav>
+            <ul>
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="menu.html">Volver al Menú</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container" style="max-width: 600px;">
+        <h1 style="text-align: center; margin-bottom: 30px;">Resumen de tu Pedido</h1>
+        
+        <div id="lista-carrito"></div>
+
+        <div class="card" style="margin-top: 20px; padding: 25px; border: 2px solid var(--primary);">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <span style="font-size: 1.2rem; font-weight: 600;">Total a pagar:</span>
+                <span style="font-size: 1.8rem; font-weight: 800; color: var(--primary);">S/ <span id="total-precio">0.00</span></span>
+            </div>
+            <button class="btn-main" style="width: 100%; margin-top: 20px; background: #25d366; border: none; cursor: pointer;" onclick="enviarWhatsApp()">
+                Confirmar Pedido por WhatsApp 📱
+            </button>
+        </div>
+        
+        <p style="text-align: center; margin-top: 20px; color: #666; font-size: 0.9rem;">
+            Al confirmar, se abrirá tu WhatsApp con el detalle listo para enviar.
+        </p>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

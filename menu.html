@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Menú | RapiFit</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <a href="index.html" class="logo">🥗 RapiFit</a>
+        <nav>
+            <ul>
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="menu.html" style="color:var(--primary)">Menú</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="container">
+        <h2 style="text-align:center; margin-bottom:30px;">Selecciona tu Almuerzo</h2>
+        <div class="grid" id="menu-grid">
+            <script>
+                const platos = [
+                    {n: "Lomo Saltado Fit", img: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c"},
+                    {n: "Pollo al Horno", img: "https://images.unsplash.com/photo-1598515214211-89d3c73ae83b"},
+                    {n: "Salmón Grill", img: "https://images.unsplash.com/photo-1467003909585-2f8a72700288"},
+                    {n: "Bowl Quinoa", img: "https://images.unsplash.com/photo-1512621776951-a57141f2eefd"},
+                    {n: "Tallarín Verde", img: "https://images.unsplash.com/photo-1473093226795-af9932fe5856"},
+                    {n: "Ceviche Trucha", img: "https://images.unsplash.com/photo-1534604973900-c41ab4c5e636"},
+                    {n: "Wrap de Pavo", img: "https://images.unsplash.com/photo-1626700051175-6818013e1d4f"},
+                    {n: "Omelette Claras", img: "https://images.unsplash.com/photo-1510629954389-c1e0da47d4ec"},
+                    {n: "Poke Atún", img: "https://images.unsplash.com/photo-1546069901-eacef0df6022"},
+                    {n: "Tacos Lechuga", img: "https://images.unsplash.com/photo-1552332386-f8dd00dc2f85"},
+                    {n: "Pasta Pesto", img: "https://images.unsplash.com/photo-1473093226795-af9932fe5856"},
+                    {n: "Ensalada César", img: "https://images.unsplash.com/photo-1540420773420-3366772f4999"},
+                    {n: "Pollo Curry", img: "https://images.unsplash.com/photo-1565557623262-b51c2513a641"},
+                    {n: "Lasaña Berenjena", img: "https://images.unsplash.com/photo-1551183053-bf91a1d81141"},
+                    {n: "Chaufa Integral", img: "https://images.unsplash.com/photo-1512058560366-cd24270083cd"},
+                    {n: "Sudado Pescado", img: "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2"},
+                    {n: "Burger Lentejas", img: "https://images.unsplash.com/photo-1550547660-d9450f859349"},
+                    {n: "Strogonoff Pollo", img: "https://images.unsplash.com/photo-1604908176997-125f25cc6f3d"},
+                    {n: "Guiso Quinua", img: "https://images.unsplash.com/photo-1505253716362-afaea1d3d1af"},
+                    {n: "Milanesa Avena", img: "https://images.unsplash.com/photo-1594998813300-348636b04889"},
+                    {n: "Pescado Vapor", img: "https://images.unsplash.com/photo-1534604973900-c41ab4c5e636"},
+                    {n: "Bowl Mexicano", img: "https://images.unsplash.com/photo-1543339308-43e59d6b73a6"},
+                    {n: "Crema Verduras", img: "https://images.unsplash.com/photo-1547592166-23ac45744acd"},
+                    {n: "Ensalada Rusa", img: "https://images.unsplash.com/photo-1540420773420-3366772f4999"},
+                    {n: "Pechuga Limón", img: "https://images.unsplash.com/photo-1604908176997-125f25cc6f3d"}
+                ];
+                
+                platos.forEach((p, i) => {
+                    let precio = (Math.random() * (35 - 20) + 20).toFixed(2);
+                    document.write(`
+                        <div class="card">
+                            <img src="${p.img}?w=400">
+                            <h3>${p.n}</h3>
+                            <p class="price">S/ ${precio}</p>
+                            <button class="btn-add" onclick="agregarAlCarrito('${p.n}', ${precio})">Agregar</button>
+                        </div>
+                    `);
+                });
+            </script>
+        </div>
+    </div>
+    
+    <a href="carrito.html" class="cart-float">🛒 Ver Carrito (<span id="cart-count">0</span>)</a>
+    <script src="script.js"></script>
+</body>
+</html>
